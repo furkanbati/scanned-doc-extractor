@@ -317,7 +317,7 @@ flowchart TD
 | [catalogue.py](catalogue.py) | Which modes and engines can run on this machine (OpenAI key, Ollama) |
 | [local_model.py](local_model.py) | Checks the Ollama model and downloads it |
 | [profiles.yaml](profiles.yaml) | The modes users pick, and their fallback engine |
-| `Dockerfile`, `Dockerfile.ui`, `docker-compose*.yml` | API, UI and Ollama containers; a GPU variant |
+| `Dockerfile`, `Dockerfile.ui`, `docker-compose*.yml` | API (and its test stage), UI and Ollama containers; a GPU variant |
 | **extractor/** | |
 | [pipeline.py](extractor/pipeline.py) | Runs an engine's steps: preprocessing, OCR (or given text), fields, line items |
 | [schema.py](extractor/schema.py), [doctypes/](extractor/doctypes) | Document types and how values are normalized |
@@ -428,6 +428,12 @@ For a flow that should need no one:
   still wait for each other in Ollama;
 - run the flow on the same machine or Docker network: the API has no
   authentication yet (roadmap 19), and listens on localhost only.
+
+A ready-built API image is published to
+`ghcr.io/furkanbati/scanned-doc-extractor` (`.github/workflows/publish.yml`):
+a version tag `v1.2.0` publishes `:1.2.0` and `:latest`, every push to `main`
+publishes `:main`. Use it with `image:` in place of `build:` in another
+project's compose file, so its server doesn't need this repository.
 
 ## Data
 
