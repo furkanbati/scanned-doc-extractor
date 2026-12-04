@@ -36,7 +36,9 @@ services:
     restart: unless-stopped
 
   test:
-    build: .
+    build:
+      context: .
+      target: test
 
     profiles:
       - test
